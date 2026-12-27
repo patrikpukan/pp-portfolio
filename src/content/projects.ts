@@ -24,6 +24,22 @@ export const projects = [
     links: { live: "https://aukcieholubov.sk" },
   },
   {
+    slug: "metroprague",
+    name: "MetroPrague",
+    draft: false,
+    tags: ["mobile", "oss"],
+    period: { from: 2026, to: "present" },
+    stack: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Swift",
+      "SwiftUI",
+      "Cloudflare Workers",
+    ],
+    platforms: ["Android", "iOS"],
+    links: { source: "https://github.com/patrikpukan/MetroPrague" },
+  },
+  {
     slug: "ledgerly",
     draft: true,
     name: "Ledgerly",
