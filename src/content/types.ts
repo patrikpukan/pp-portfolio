@@ -74,17 +74,49 @@ export type ProjectData = {
   }
 }
 
-/** A 16:10 figure. Without an image it renders as a placeholder frame. */
-export type Figure = {
+export type FigureImage = {
   /** An import from src/assets, with its intrinsic size (no layout shift). */
-  image?: {
-    src: string
-    width: number
-    height: number
-  }
+  src: string
+  width: number
+  height: number
+}
+
+export type PlatformScreenshot = FigureImage & {
   alt: string
+}
+
+export type PlatformScreenshotPair = {
+  android: PlatformScreenshot
+  ios: PlatformScreenshot
+}
+
+export type GalleryScreen = {
+  id: string
+  label: string
+  images: PlatformScreenshotPair
   caption: string
 }
+
+/**
+ * A case-study figure: a single 16:10 image (or dashed placeholder), a static
+ * Android/iOS comparison, or an interactive paired-screen gallery.
+ */
+export type Figure =
+  | {
+      kind?: "image"
+      image?: FigureImage
+      alt: string
+      caption: string
+    }
+  | {
+      kind: "comparison"
+      images: PlatformScreenshotPair
+      caption: string
+    }
+  | {
+      kind: "gallery"
+      screens: readonly [GalleryScreen, ...ReadonlyArray<GalleryScreen>]
+    }
 
 export type Stat = {
   label: string

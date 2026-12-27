@@ -77,6 +77,17 @@ type Messages = {
       retrospective: string
     }
     decision: string
+    figure: {
+      platforms: {
+        android: string
+        ios: string
+      }
+      screenPickerLabel: string
+      platformPickerLabel: string
+      showingScreen: (label: string) => string
+      showingPlatformScreen: (platform: string, label: string) => string
+      openFullSize: string
+    }
     pagerLabel: string
     previous: string
     next: string
@@ -165,6 +176,18 @@ export const messages = {
         retrospective: "What I’d do differently",
       },
       decision: "The decision I’d defend",
+      figure: {
+        platforms: {
+          android: "Android",
+          ios: "iOS",
+        },
+        screenPickerLabel: "Choose a screen",
+        platformPickerLabel: "Choose a platform",
+        showingScreen: (label) => `Showing ${label}`,
+        showingPlatformScreen: (platform, label) =>
+          `Showing ${platform}, ${label}`,
+        openFullSize: "opens full-size image in a new tab",
+      },
       pagerLabel: "More projects",
       previous: "Previous",
       next: "Next",
