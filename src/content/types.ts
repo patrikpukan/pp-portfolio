@@ -65,6 +65,8 @@ export type ProjectData = {
   period: Period | null
   stack: ReadonlyArray<string>
   platforms: ReadonlyArray<string>
+  /** Mock content: not listed, linked or prerendered. Remove once it's real. */
+  draft?: boolean
   /** Case-study action buttons; each one renders only when present. */
   links?: {
     live?: string

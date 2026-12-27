@@ -72,6 +72,9 @@ reason.
   alt text. Adding a screenshot (imported from `src/assets/`, with width and height) is a
   content-only change.
 - The case-study pager wraps around: the last project's Next is the first project.
+- Mock projects are marked `draft: true` in `src/content/projects.ts`: they aren't listed,
+  linked in the pager or prerendered, but still open in dev. Set it to `false` when the
+  content is real. With one published project, the filter row and the pager are hidden.
 - The "decision I'd defend" label is muted, not brand: brief §4 names only the border,
   and §2 keeps the accent off text.
 - Stack badges on a case study come from `projects.ts`, the same list as the card (the

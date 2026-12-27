@@ -4,7 +4,28 @@ import type { ProjectData } from "./types"
 // them stable (brief §9).
 export const projects = [
   {
+    slug: "aukcieholubov",
+    name: "Aukcieholubov.sk",
+    draft: false,
+    tags: ["web"],
+    period: { from: 2026, to: "present" },
+    stack: [
+      "TypeScript",
+      "TanStack Start",
+      "PostgreSQL",
+      "Drizzle",
+      "pg-boss",
+      "Better Auth",
+      "Docker",
+      "Cloudflare R2",
+      "Amazon SES",
+    ],
+    platforms: ["Web"],
+    links: { live: "https://aukcieholubov.sk" },
+  },
+  {
     slug: "ledgerly",
+    draft: true,
     name: "Ledgerly",
     tags: ["web", "mobile"],
     period: { from: 2024, to: "present" },
@@ -14,6 +35,7 @@ export const projects = [
   },
   {
     slug: "northwind-ops",
+    draft: true,
     name: "Northwind Ops",
     tags: ["web"],
     period: { from: 2023, to: 2024 },
@@ -22,6 +44,7 @@ export const projects = [
   },
   {
     slug: "trailhead",
+    draft: true,
     name: "Trailhead",
     tags: ["mobile"],
     period: { from: 2023 },
@@ -31,6 +54,7 @@ export const projects = [
   },
   {
     slug: "use-form-state",
+    draft: true,
     name: "use-form-state",
     tags: ["oss", "web"],
     period: null,
@@ -46,12 +70,20 @@ export function findProject(slug: string) {
   return projects.find((project) => project.slug === slug)
 }
 
-/** The previous and next project, wrapping around at either end. */
+/** What visitors see: every project that isn't a draft. */
+export const publishedProjects: ReadonlyArray<(typeof projects)[number]> =
+  projects.filter((project) => !project.draft)
+
+/**
+ * The previous and next published project, wrapping around at either end.
+ * null when there is no other project to go to.
+ */
 export function projectNeighbours(slug: ProjectSlug) {
-  const index = projects.findIndex((project) => project.slug === slug)
-  const count = projects.length
+  const index = publishedProjects.findIndex((project) => project.slug === slug)
+  const count = publishedProjects.length
+  if (index === -1 || count < 2) return null
   return {
-    previous: projects[(index - 1 + count) % count],
-    next: projects[(index + 1) % count],
+    previous: publishedProjects[(index - 1 + count) % count],
+    next: publishedProjects[(index + 1) % count],
   }
 }

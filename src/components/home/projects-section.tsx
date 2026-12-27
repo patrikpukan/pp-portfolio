@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useProjectProse } from "@/content"
-import { projects } from "@/content/projects"
+import { publishedProjects } from "@/content/projects"
 import { projectTags } from "@/content/types"
 import type { ProjectTag } from "@/content/types"
 import { useMessages } from "@/i18n/use-messages"
@@ -14,25 +14,12 @@ import { useReveal } from "./use-reveal"
 
 type Filter = ProjectTag | "all"
 
-/**
- * Temporary: while the projects are mock content, show a work-in-progress
- * notice instead of the list. Set to `true` to bring the list back.
- */
-// eslint-disable-next-line @typescript-eslint/no-inferrable-types -- keeps the branch below from being flagged as dead code
-const SHOW_PROJECTS: boolean = false
-
 export function ProjectsSection() {
   const t = useMessages()
 
   return (
     <Section id="projects" label={t.sections.projects}>
-      {SHOW_PROJECTS ? (
-        <ProjectsList />
-      ) : (
-        <p className="rounded-lg border border-dashed px-5 py-8 text-center font-mono text-[0.75rem] tracking-[0.02em] text-muted-foreground">
-          {t.projects.wip}
-        </p>
-      )}
+      <ProjectsList />
     </Section>
   )
 }
@@ -40,7 +27,7 @@ export function ProjectsSection() {
 function ProjectsList() {
   const t = useMessages()
   const [filter, setFilter] = useState<Filter>("all")
-  const visible = projects.filter(
+  const visible = publishedProjects.filter(
     (project) =>
       filter === "all" ||
       (project.tags as ReadonlyArray<string>).includes(filter)
@@ -48,29 +35,33 @@ function ProjectsList() {
 
   return (
     <>
-      <ToggleGroup
-        aria-label={t.projects.filterLabel}
-        className="mb-5"
-        value={[filter]}
-        onValueChange={(value: Array<string>) => {
-          // Single choice that can't be cleared: re-pressing the active
-          // filter keeps it.
-          const next = value[0] as Filter | undefined
-          if (next) setFilter(next)
-        }}
-      >
-        <ToggleGroupItem value="all">{t.projects.all}</ToggleGroupItem>
-        {projectTags.map((tag) => (
-          <ToggleGroupItem key={tag} value={tag}>
-            {t.projects.tags[tag]}
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
+      {/* With a single project there is nothing to filter. */}
+      {publishedProjects.length > 1 && (
+        <>
+          <ToggleGroup
+            aria-label={t.projects.filterLabel}
+            className="mb-5"
+            value={[filter]}
+            onValueChange={(value: Array<string>) => {
+              // Single choice that can't be cleared: re-pressing the active
+              // filter keeps it.
+              const next = value[0] as Filter | undefined
+              if (next) setFilter(next)
+            }}
+          >
+            <ToggleGroupItem value="all">{t.projects.all}</ToggleGroupItem>
+            {projectTags.map((tag) => (
+              <ToggleGroupItem key={tag} value={tag}>
+                {t.projects.tags[tag]}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
 
-      <p aria-live="polite" className="sr-only">
-        {t.projects.resultCount(visible.length)}
-      </p>
-
+          <p aria-live="polite" className="sr-only">
+            {t.projects.resultCount(visible.length)}
+          </p>
+        </>
+      )}
       <div className="grid gap-3">
         {visible.map((project) => (
           <ProjectCard key={project.slug} project={project} />
@@ -82,7 +73,11 @@ function ProjectsList() {
 
 const mono = "font-mono text-[0.75rem] tracking-[0.02em]"
 
-function ProjectCard({ project }: { project: (typeof projects)[number] }) {
+function ProjectCard({
+  project,
+}: {
+  project: (typeof publishedProjects)[number]
+}) {
   const t = useMessages()
   const prose = useProjectProse()[project.slug]
   const reveal = useReveal<HTMLAnchorElement>()

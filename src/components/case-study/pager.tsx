@@ -12,7 +12,9 @@ const label =
 /** Previous / next case study, wrapping around at either end. */
 export function Pager({ slug }: { slug: ProjectSlug }) {
   const t = useMessages()
-  const { previous, next } = projectNeighbours(slug)
+  const neighbours = projectNeighbours(slug)
+  if (!neighbours) return null
+  const { previous, next } = neighbours
 
   return (
     // Full-bleed rule, matching the section dividers.

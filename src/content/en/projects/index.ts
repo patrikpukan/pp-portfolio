@@ -1,5 +1,6 @@
 import type { ProjectSlug } from "../../projects"
 import type { ProjectContent } from "../../types"
+import { aukcieholubov } from "./aukcieholubov"
 import { ledgerly } from "./ledgerly"
 import { northwindOps } from "./northwind-ops"
 import { trailhead } from "./trailhead"
@@ -7,6 +8,7 @@ import { useFormState } from "./use-form-state"
 
 // Every project needs prose in every locale; a missing one is a type error.
 export const projects = {
+  aukcieholubov,
   ledgerly,
   "northwind-ops": northwindOps,
   trailhead,

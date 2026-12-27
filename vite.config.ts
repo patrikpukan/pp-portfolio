@@ -3,7 +3,7 @@ import { devtools } from "@tanstack/devtools-vite"
 import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import viteReact from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
-import { projects } from "./src/content/projects"
+import { publishedProjects } from "./src/content/projects"
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
@@ -11,7 +11,9 @@ const config = defineConfig({
     devtools(),
     tailwindcss(),
     tanstackStart({
-      pages: projects.map(({ slug }) => ({ path: `/projects/${slug}` })),
+      pages: publishedProjects.map(({ slug }) => ({
+        path: `/projects/${slug}`,
+      })),
       prerender: {
         enabled: true,
         autoSubfolderIndex: true,
