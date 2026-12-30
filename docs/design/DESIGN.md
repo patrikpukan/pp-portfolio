@@ -212,7 +212,7 @@ Order, top to bottom:
 2. Action buttons (live / source)
 3. At-a-glance `<dl>`: role, timeline, platforms, stack — the 15-second read, above the fold
 4. Hero figure (16:10)
-5. **The problem** → **What I built** → **Where it landed** → **What I'd do differently**
+5. Any of these sections, in this order, each optional: **The problem** → **What I built** → **Where it landed** → **What I'd do differently**
 6. Prev / next pager
 
 Pulled out of the flow inside "What I built": a **"The decision I'd defend"** block
@@ -226,8 +226,9 @@ the architectural choice you'd be asked about in an interview.
   merge, not a loss."
 - **Name the rejected alternative and why.** ("Full CRDTs would have been correct and
   ~90 kB heavier than the problem deserved.")
-- **Keep "What I'd do differently."** It is the strongest seniority signal on the site
-  and almost nobody includes it.
+- **"What I'd do differently" is optional, but worth including when there's something
+  real to say.** It is the strongest seniority signal on the site and almost nobody
+  includes it.
 - Feature lists read as junior. Judgment reads as senior.
 
 ### Metrics row

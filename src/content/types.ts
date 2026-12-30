@@ -145,9 +145,9 @@ export type ProjectContent = {
     timeline: string
   }
   hero: Figure
-  // The four case-study sections, in the order of brief §4.
-  problem: ReadonlyArray<ProseBlock>
-  built: ReadonlyArray<ProseBlock>
-  outcome: ReadonlyArray<ProseBlock>
-  retrospective: ReadonlyArray<ProseBlock>
+  // The case-study sections, in the order of brief §4. Each is optional.
+  problem?: ReadonlyArray<ProseBlock>
+  built?: ReadonlyArray<ProseBlock>
+  outcome?: ReadonlyArray<ProseBlock>
+  retrospective?: ReadonlyArray<ProseBlock>
 }

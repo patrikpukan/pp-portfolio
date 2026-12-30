@@ -20,7 +20,8 @@ export const metroprague = {
     "A Prague metro app I built for myself when I don’t want a full route planner — just my usual stations, the next two trains, and the exact seconds left so I know whether to run for the escalator.",
   facts: {
     role: "Personal project — product, design, Android, iOS, and the caching proxy",
-    timeline: "April 2026 - now, not published to the stores yet",
+    timeline:
+      "November 2026 - now, Play Store release planned for February 2027, App Store release TBD",
   },
   hero: {
     kind: "comparison",
@@ -165,48 +166,6 @@ export const metroprague = {
       type: "paragraph",
       text: [
         "I skipped cross-platform UI toolkits like React Native or Flutter for the same reason I started the project: I wanted to work directly with the native toolchains without fighting platform navigation, typography, or accessibility idioms. Sharing specs and JSON fixtures instead of UI code gave me parity on the rules that matter without forcing both apps to look or ship in lockstep.",
-      ],
-    },
-  ],
-  outcome: [
-    {
-      type: "stats",
-      items: [
-        {
-          label: "Metro stations",
-          value: "58",
-          note: "across lines A, B and C",
-        },
-        {
-          label: "Automated tests",
-          value: "368",
-          note: "Android, iOS and the proxy",
-        },
-        {
-          label: "Countdown cutoff",
-          value: "5 min",
-          note: "after the last refresh",
-        },
-      ],
-    },
-    {
-      type: "paragraph",
-      text: [
-        "The last number is the one that matters most to me. If I’m deciding whether to sprint for the escalator, I’d rather see a prompt to reload than trust a countdown that went stale ten minutes ago. Five minutes is a rule I picked for my own commute — neither app is on the stores yet, so it hasn’t been tested against anyone else’s habits.",
-      ],
-    },
-  ],
-  retrospective: [
-    {
-      type: "paragraph",
-      text: [
-        "I’d set up the Cloudflare Worker before starting the iOS app. I began by calling Golemio straight from Android to get something working fast, which meant going back and migrating both clients once I moved the key behind the proxy.",
-      ],
-    },
-    {
-      type: "paragraph",
-      text: [
-        "I’d also run clock-change edge cases on both platforms at the same time. iOS now spaces automatic reloads using a monotonic clock so changing the device time can’t stall refreshes, while Android still leans on the phone’s wall clock — a quiet gap that’s easy to miss when two native codebases evolve separately.",
       ],
     },
   ],
