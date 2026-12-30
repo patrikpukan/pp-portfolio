@@ -213,6 +213,7 @@ Order, top to bottom:
 3. At-a-glance `<dl>`: role, timeline, platforms, stack — the 15-second read, above the fold
 4. Hero figure (16:10)
 5. **The problem** → **What I built** → **Where it landed** → **What I'd do differently**
+   (the last two may be omitted for a project that hasn't shipped, e.g. MetroPrague)
 6. Prev / next pager
 
 Pulled out of the flow inside "What I built": a **"The decision I'd defend"** block

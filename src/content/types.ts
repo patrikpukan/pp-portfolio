@@ -146,8 +146,9 @@ export type ProjectContent = {
   }
   hero: Figure
   // The four case-study sections, in the order of brief §4.
+  // The last two are optional: a project that hasn’t shipped may omit them.
   problem: ReadonlyArray<ProseBlock>
   built: ReadonlyArray<ProseBlock>
-  outcome: ReadonlyArray<ProseBlock>
-  retrospective: ReadonlyArray<ProseBlock>
+  outcome?: ReadonlyArray<ProseBlock>
+  retrospective?: ReadonlyArray<ProseBlock>
 }

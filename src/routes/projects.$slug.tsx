@@ -61,15 +61,19 @@ function CaseStudy() {
         </div>
       </section>
 
-      {sections.map((section) => (
-        <CaseSection
-          key={section}
-          id={section}
-          title={t.caseStudy.sections[section]}
-        >
-          <ProseBlocks blocks={prose[section]} />
-        </CaseSection>
-      ))}
+      {sections.map((section) => {
+        const blocks = prose[section]
+        if (!blocks) return null
+        return (
+          <CaseSection
+            key={section}
+            id={section}
+            title={t.caseStudy.sections[section]}
+          >
+            <ProseBlocks blocks={blocks} />
+          </CaseSection>
+        )
+      })}
 
       <Pager slug={project.slug} />
     </>
