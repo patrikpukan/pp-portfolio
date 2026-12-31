@@ -14,7 +14,7 @@ export function FactsList({
   const t = useMessages()
 
   return (
-    <dl className="mb-10 grid gap-2.5">
+    <dl className="mb-10 grid gap-2.5 last:mb-0">
       <Fact label={t.caseStudy.facts.role}>{facts.role}</Fact>
       <Fact label={t.caseStudy.facts.timeline}>{facts.timeline}</Fact>
       <Fact label={t.caseStudy.facts.platforms}>

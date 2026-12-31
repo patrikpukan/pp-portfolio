@@ -9,7 +9,7 @@ export const aukcieholubov = {
     "A racing-pigeon auction portal that has to get the price and the winner right, even when bids arrive at the same moment from phones on bad connections.",
   facts: {
     role: "Product decisions, architecture, development and operations; visual design with a designer",
-    timeline: "October 2026 - now, live since 26 December 2026",
+    timeline: "October 2026 - now, live since December 2026",
   },
   hero: {
     image: { src: home, width: 1600, height: 1000 },

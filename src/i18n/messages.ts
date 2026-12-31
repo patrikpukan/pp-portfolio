@@ -103,12 +103,12 @@ const enPlural = new Intl.PluralRules("en")
 export const messages = {
   en: {
     meta: {
-      title: (name) => `${name} - Software Engineer`,
+      title: (name) => `${name} - Product Engineer`,
       caseStudyTitle: (project, name) => `${project} - ${name}`,
     },
     skipToContent: "Skip to content",
     header: {
-      tagline: "- software engineer",
+      tagline: "- product engineer",
       navLabel: "Main",
       theme: {
         label: "Theme",

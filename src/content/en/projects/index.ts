@@ -1,9 +1,11 @@
 import type { ProjectSlug } from "../../projects"
 import type { ProjectContent } from "../../types"
 import { aukcieholubov } from "./aukcieholubov"
+import { financialScoring } from "./financial-scoring"
 import { ledgerly } from "./ledgerly"
 import { metroprague } from "./metroprague"
 import { northwindOps } from "./northwind-ops"
+import { prettifymusic } from "./prettifymusic"
 import { trailhead } from "./trailhead"
 import { useFormState } from "./use-form-state"
 
@@ -11,6 +13,8 @@ import { useFormState } from "./use-form-state"
 export const projects = {
   aukcieholubov,
   metroprague,
+  prettifymusic,
+  "financial-scoring": financialScoring,
   ledgerly,
   "northwind-ops": northwindOps,
   trailhead,

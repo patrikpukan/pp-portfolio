@@ -102,12 +102,12 @@ function ProjectCard({
       <div className="flex items-baseline justify-between gap-4">
         <div className="flex items-center gap-2">
           <h3 className="text-[0.9375rem] font-semibold tracking-[-0.01em]">
-            {project.name}
+            {prose.cardTitle ?? project.name}
           </h3>
           <ArrowUpRight
             aria-hidden="true"
             strokeWidth={2.5}
-            className="size-3.5 text-muted-foreground opacity-50 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand group-hover:opacity-100 motion-safe:transition-[translate,opacity,color] motion-safe:duration-150"
+            className="size-3.5 shrink-0 text-muted-foreground opacity-50 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand group-hover:opacity-100 motion-safe:transition-[translate,opacity,color] motion-safe:duration-150"
           />
         </div>
         {period && (
