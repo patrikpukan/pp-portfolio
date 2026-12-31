@@ -27,7 +27,7 @@ export const site = {
       },
       {
         period: { from: 2021, to: 2021 },
-        title: "SW Tester + Support",
+        title: "Software Tester + Support",
         org: "eM Client",
         place: "Prague",
         note: "Email client testing, support, documentation.",

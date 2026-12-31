@@ -85,6 +85,10 @@ export type PlatformScreenshot = FigureImage & {
   alt: string
 }
 
+export type LabeledScreenshot = PlatformScreenshot & {
+  label: string
+}
+
 export type PlatformScreenshotPair = {
   android: PlatformScreenshot
   ios: PlatformScreenshot
@@ -99,7 +103,8 @@ export type GalleryScreen = {
 
 /**
  * A case-study figure: a single 16:10 image (or dashed placeholder), a static
- * Android/iOS comparison, or an interactive paired-screen gallery.
+ * Android/iOS comparison, a labeled strip of phone screenshots, or an
+ * interactive paired-screen gallery.
  */
 export type Figure =
   | {
@@ -111,6 +116,11 @@ export type Figure =
   | {
       kind: "comparison"
       images: PlatformScreenshotPair
+      caption: string
+    }
+  | {
+      kind: "phones"
+      screens: readonly [LabeledScreenshot, ...ReadonlyArray<LabeledScreenshot>]
       caption: string
     }
   | {
@@ -136,6 +146,8 @@ export type ProseBlock =
 
 /** Per-locale project prose, in content/<locale>/projects/<slug>.ts. */
 export type ProjectContent = {
+  /** Optional homepage card title; falls back to ProjectData.name. */
+  cardTitle?: string
   /** The homepage card. */
   blurb: string
   /** The case study's one sentence: the actual problem, not the category. */
@@ -144,7 +156,8 @@ export type ProjectContent = {
     role: string
     timeline: string
   }
-  hero: Figure
+  /** Optional hero figure; omit for early-stage projects without screenshots yet. */
+  hero?: Figure
   // The case-study sections, in the order of brief §4. Each is optional.
   problem?: ReadonlyArray<ProseBlock>
   built?: ReadonlyArray<ProseBlock>

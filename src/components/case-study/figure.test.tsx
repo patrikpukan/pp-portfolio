@@ -77,6 +77,27 @@ const galleryFigure: FigureValue = {
   ],
 }
 
+const phonesFigure: FigureValue = {
+  kind: "phones",
+  screens: [
+    {
+      src: "/android-home.webp",
+      width: 960,
+      height: 2142,
+      alt: "Early demo home screen",
+      label: "Home",
+    },
+    {
+      src: "/android-now-playing.webp",
+      width: 960,
+      height: 2142,
+      alt: "Early demo now playing screen",
+      label: "Now Playing",
+    },
+  ],
+  caption: "Early Android demo screens.",
+}
+
 describe("Figure", () => {
   test("renders a paired Android and iOS comparison with full-size links", () => {
     render(<Figure figure={comparisonFigure} eager />)
@@ -90,6 +111,24 @@ describe("Figure", () => {
     )
     expect(iosImg.closest("a")?.getAttribute("href")).toBe("/ios-home.webp")
     expect(screen.getByText("Home on both platforms.")).toBeTruthy()
+  })
+
+  test("renders a labeled strip of phone screenshots with full-size links", () => {
+    render(<Figure figure={phonesFigure} />)
+
+    const homeImg = screen.getByAltText("Early demo home screen")
+    const nowPlayingImg = screen.getByAltText("Early demo now playing screen")
+    expect(homeImg.getAttribute("loading")).toBe("lazy")
+    expect(nowPlayingImg.getAttribute("loading")).toBe("lazy")
+    expect(homeImg.closest("a")?.getAttribute("href")).toBe(
+      "/android-home.webp"
+    )
+    expect(nowPlayingImg.closest("a")?.getAttribute("href")).toBe(
+      "/android-now-playing.webp"
+    )
+    expect(screen.getByText("Home")).toBeTruthy()
+    expect(screen.getByText("Now Playing")).toBeTruthy()
+    expect(screen.getByText("Early Android demo screens.")).toBeTruthy()
   })
 
   test("switches gallery screens and preserves the selected platform", () => {

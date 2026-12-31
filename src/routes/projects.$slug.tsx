@@ -57,7 +57,7 @@ function CaseStudy() {
             headingId="case-heading"
           />
           <FactsList project={project} facts={prose.facts} />
-          <Figure figure={prose.hero} eager />
+          {prose.hero && <Figure figure={prose.hero} eager />}
         </div>
       </section>
 

@@ -3,6 +3,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import type {
   Figure as FigureValue,
   GalleryScreen,
+  LabeledScreenshot,
   PlatformScreenshot,
   PlatformScreenshotPair,
 } from "@/content/types"
@@ -15,7 +16,8 @@ const mono = "font-mono text-[0.75rem] tracking-[0.02em] text-muted-foreground"
 
 /**
  * Case-study figure: single 16:10 image (or dashed placeholder), a static
- * side-by-side Android/iOS comparison, or an interactive screen gallery.
+ * side-by-side Android/iOS comparison, a labeled strip of phone screenshots,
+ * or an interactive screen gallery.
  */
 export function Figure({
   figure,
@@ -29,6 +31,16 @@ export function Figure({
     return (
       <ComparisonFigure
         images={figure.images}
+        caption={figure.caption}
+        eager={eager}
+      />
+    )
+  }
+
+  if (figure.kind === "phones") {
+    return (
+      <PhoneStripFigure
+        screens={figure.screens}
         caption={figure.caption}
         eager={eager}
       />
@@ -77,42 +89,62 @@ function ComparisonFigure({
   const t = useMessages()
 
   return (
-    <figure className="mb-10">
+    <PhoneStripFigure
+      screens={platforms.map((platform) => ({
+        ...images[platform],
+        label: t.caseStudy.figure.platforms[platform],
+      }))}
+      caption={caption}
+      eager={eager}
+    />
+  )
+}
+
+function PhoneStripFigure({
+  screens,
+  caption,
+  eager,
+}: {
+  screens: ReadonlyArray<LabeledScreenshot>
+  caption: string
+  eager: boolean
+}) {
+  const t = useMessages()
+
+  return (
+    <figure className={eager ? "mb-10" : "my-8 last:mb-0"}>
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border bg-muted/40">
         <div className="absolute inset-0 flex items-center justify-center gap-4 p-3 sm:gap-8 sm:p-5">
-          {platforms.map((platform) => {
-            const shot = images[platform]
-            return (
-              <div
-                key={platform}
-                className="flex h-full min-h-0 min-w-0 flex-col items-center justify-center gap-1.5 sm:gap-2"
+          {screens.map((shot) => (
+            <div
+              key={`${shot.label}-${shot.src}`}
+              className="flex h-full min-h-0 min-w-0 flex-col items-center justify-center gap-1.5 sm:gap-2"
+            >
+              <a
+                href={shot.src}
+                target="_blank"
+                rel="noreferrer"
+                className="flex min-h-0 flex-1 items-center justify-center rounded-[12px] hover:opacity-95 motion-safe:transition-opacity sm:rounded-[18px]"
               >
-                <a
-                  href={shot.src}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex min-h-0 flex-1 items-center justify-center rounded-[12px] hover:opacity-95 motion-safe:transition-opacity sm:rounded-[18px]"
-                >
-                  <img
-                    src={shot.src}
-                    width={shot.width}
-                    height={shot.height}
-                    alt={shot.alt}
-                    loading={eager ? "eager" : "lazy"}
-                    decoding="async"
-                    className="h-full w-auto max-w-full rounded-[12px] border object-contain sm:rounded-[18px]"
-                  />
-                  <span className="sr-only">
-                    {" "}
-                    ({t.caseStudy.figure.openFullSize})
-                  </span>
-                </a>
-                <span aria-hidden="true" className={mono}>
-                  {t.caseStudy.figure.platforms[platform]}
+                <img
+                  src={shot.src}
+                  width={shot.width}
+                  height={shot.height}
+                  alt={shot.alt}
+                  loading={eager ? "eager" : "lazy"}
+                  decoding="async"
+                  className="h-full w-auto max-w-full rounded-[12px] border object-contain sm:rounded-[18px]"
+                />
+                <span className="sr-only">
+                  {" "}
+                  ({t.caseStudy.figure.openFullSize})
                 </span>
-              </div>
-            )
-          })}
+              </a>
+              <span aria-hidden="true" className={mono}>
+                {shot.label}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
       <figcaption className="mt-2.5 text-[0.8125rem] text-muted-foreground">

@@ -14,6 +14,7 @@ const androidSize = { width: 960, height: 2142 } as const
 const iosSize = { width: 960, height: 2087 } as const
 
 export const metroprague = {
+  cardTitle: "Prague Metro Departures - MetroPrague",
   blurb:
     "Prague metro departures for Android and iOS. A personal app for my daily commute: saved station directions, live second-by-second countdowns, and the next train after that.",
   summary:
