@@ -148,6 +148,7 @@ export const messages = {
       tags: {
         web: "Web",
         mobile: "Mobile",
+        cli: "CLI",
         oss: "Open source",
       },
       resultCount: (count) =>
