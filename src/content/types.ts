@@ -53,7 +53,7 @@ export type SiteContent = {
   }
 }
 
-export const projectTags = ["web", "mobile", "oss"] as const
+export const projectTags = ["web", "mobile", "cli", "oss"] as const
 export type ProjectTag = (typeof projectTags)[number]
 
 /** Locale-invariant project facts; one entry per project in projects.ts. */

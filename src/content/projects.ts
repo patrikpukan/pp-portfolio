@@ -12,6 +12,8 @@ export const projects = [
     stack: [
       "TypeScript",
       "TanStack Start",
+      "Tailwind CSS",
+      "shadcn",
       "PostgreSQL",
       "Drizzle",
       "pg-boss",
@@ -54,6 +56,24 @@ export const projects = [
     ],
     platforms: ["Android"],
     links: { source: "https://github.com/patrikpukan/PrettifyMusic" },
+  },
+  {
+    slug: "ux-thesis-app",
+    name: "UX Reviewer",
+    draft: false,
+    tags: ["web", "cli"],
+    period: { from: 2025, to: 2026 },
+    stack: [
+      "Python",
+      "FastAPI",
+      "Playwright",
+      "Pydantic",
+      "SQLite",
+      "React",
+      "TypeScript",
+      "TanStack",
+    ],
+    platforms: ["Web", "CLI"],
   },
   {
     slug: "financial-scoring",
