@@ -10,6 +10,8 @@ export type Profile = {
   links: {
     github: string
     linkedin: string
+    /** A separate site with its own repo (pp-blog). */
+    blog: string
   }
 }
 

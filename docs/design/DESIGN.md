@@ -42,7 +42,13 @@ page with anchor navigation. Reasons, so this doesn't get re-litigated:
 
 **Revisit this only when** projects exceed ~8 (then `/projects` becomes its own
 index with filtering), the about section passes ~2 screens (a real CV with talks,
-publications, certifications), or a blog gets added.
+publications, certifications), or a blog moves into this site.
+
+**The blog is a separate site,** `https://blog.pukan.dev`, with its own repo
+(`pp-blog`), so it doesn't reopen the one-page decision. This site only links to it:
+the last nav item, after the three sections, with a small ↗ because it leaves the
+page. It opens in the same tab. Below 27rem the Intro item is hidden to make room;
+the name links to the same place. No blog content, feed, or Notion code lives here.
 
 **Case studies DO get real routes.** That is where routing earns its keep:
 deep-linkable (`/projects/ledgerly` in a job application), per-project OG images,

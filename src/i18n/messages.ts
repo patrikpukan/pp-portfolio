@@ -26,6 +26,7 @@ type Messages = {
     intro: string
     projects: string
     about: string
+    blog: string
   }
   footer: {
     copyright: (year: number, name: string) => string
@@ -120,6 +121,7 @@ export const messages = {
       intro: "Intro",
       projects: "Projects",
       about: "About",
+      blog: "Blog",
     },
     footer: {
       copyright: (year, name) => `© ${year} ${name}`,
