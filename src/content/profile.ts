@@ -9,5 +9,6 @@ export const profile: Profile = {
   links: {
     github: "https://github.com/patrikpukan",
     linkedin: "https://www.linkedin.com/in/patrik-pukan/",
+    blog: "https://blog.pukan.dev",
   },
 }

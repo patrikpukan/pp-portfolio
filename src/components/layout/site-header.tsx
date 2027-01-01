@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useLocation } from "@tanstack/react-router"
+import { cn } from "cn"
+import { ArrowUpRight } from "lucide-react"
 import type { ReactNode } from "react"
 import { profile } from "@/content/profile"
 import { useMessages } from "@/i18n/use-messages"
@@ -7,6 +9,9 @@ import { ThemeToggle } from "./theme-toggle"
 
 const sections = ["intro", "projects", "about"] as const
 type Section = (typeof sections)[number]
+
+const navLinkClass =
+  "rounded-[calc(var(--radius)-4px)] px-2.5 py-1.5 text-[0.875rem] text-muted-foreground hover:bg-accent hover:text-brand aria-[current=true]:not-hover:text-foreground motion-safe:transition-colors max-[34rem]:px-[0.4rem]"
 
 export function SiteHeader() {
   const t = useMessages()
@@ -25,31 +30,46 @@ export function SiteHeader() {
       data-scrolled={scrolled}
       className="sticky top-0 z-50 border-b border-transparent bg-background/80 backdrop-blur-md data-[scrolled=true]:border-border motion-safe:transition-colors motion-safe:duration-200"
     >
-      <div className="shell flex h-14 items-center justify-between gap-4">
+      <div className="shell flex h-14 items-center justify-between gap-4 max-[27rem]:gap-2">
         <SectionLink
           section={isHome ? "intro" : null}
           isHome={isHome}
           className="text-[0.9375rem] font-semibold tracking-[-0.01em] lowercase"
         >
           {profile.name}
-          <span className="font-normal text-muted-foreground max-[34rem]:hidden">
+          <span className="font-normal text-muted-foreground max-[37rem]:hidden">
             {" "}
             {t.header.tagline}
           </span>
         </SectionLink>
 
-        <nav aria-label={t.header.navLabel} className="flex items-center gap-1">
+        <nav
+          aria-label={t.header.navLabel}
+          className="flex items-center gap-1 max-[27rem]:gap-0"
+        >
           {sections.map((section) => (
             <SectionLink
               key={section}
               section={section}
               isHome={isHome}
               aria-current={current === section ? "true" : undefined}
-              className="rounded-[calc(var(--radius)-4px)] px-2.5 py-1.5 text-[0.875rem] text-muted-foreground hover:bg-accent hover:text-brand aria-[current=true]:not-hover:text-foreground motion-safe:transition-colors max-[34rem]:px-[0.4rem]"
+              // No room for it on phones, where the name links to the same place.
+              className={cn(
+                navLinkClass,
+                section === "intro" && "max-[27rem]:hidden"
+              )}
             >
               {t.nav[section]}
             </SectionLink>
           ))}
+          {/* The blog is our own site, so it opens in the same tab. */}
+          <a
+            href={profile.links.blog}
+            className={cn(navLinkClass, "inline-flex items-center gap-0.5")}
+          >
+            {t.nav.blog}
+            <ArrowUpRight aria-hidden className="size-3.5" />
+          </a>
           <ThemeToggle />
         </nav>
       </div>

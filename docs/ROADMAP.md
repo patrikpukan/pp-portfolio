@@ -81,3 +81,5 @@ reason.
   mockup's extra "Postgres" badge isn't there).
 - Route changes reset scroll instantly (`scrollRestorationBehavior: "instant"`); smooth
   scrolling is for in-page anchors only.
+- The blog lives at `blog.pukan.dev` in its own repo (`pp-blog`). Here it is only a nav
+  link, last in the list (brief §1). Don't deploy that link before the blog is live.
